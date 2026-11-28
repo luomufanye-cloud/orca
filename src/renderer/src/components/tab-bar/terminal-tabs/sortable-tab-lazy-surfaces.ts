@@ -20,3 +20,11 @@ export const LazyNativeChatNamingFailedDialog = lazyWithRetry(
     })),
   { reloadKey: 'native-chat-naming-failed-dialog' }
 )
+
+export const LazyNativeChatTabHandOffDialogHost = lazyWithRetry(
+  () =>
+    import('../session-actions/native-chat-tab-hand-off').then((m) => ({
+      default: m.NativeChatTabHandOffDialogHost
+    })),
+  { reloadKey: 'native-chat-tab-hand-off-dialog-host' }
+)

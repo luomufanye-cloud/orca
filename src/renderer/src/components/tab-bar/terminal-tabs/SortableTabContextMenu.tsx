@@ -12,6 +12,7 @@ import { translate } from '@/i18n/i18n'
 import { useTranslate } from '@/i18n/use-translate'
 import { TerminalTabSplitMenuSection } from '../pane-actions/TerminalTabSplitMenuSection'
 import { TabSessionSurfaceSwitchMenuItems } from '../session-actions/TabSessionSurfaceSwitchMenuItems'
+import { AgentSessionContinuationMenuItem } from '@/components/agent-session-continuation/AgentSessionContinuationMenuItem'
 import type { NativeChatTabSession } from '../session-actions/tab-session-history-switch'
 import { CopyTabIdMenuItem } from '../pane-actions/CopyTabIdMenuItem'
 import { useAllowAutoClose } from './use-allow-auto-close'
@@ -116,6 +117,16 @@ type SortableTabContextMenuProps = {
   nativeChat?: NativeChatTabSession
 }
 
+/** Module scope so the dynamic import stays out of the compiled component body. */
+function runTabHandOff(args: {
+  tab: Pick<TerminalTab, 'id' | 'worktreeId'>
+  nativeChat: NativeChatTabSession
+}): Promise<void> {
+  return import('../session-actions/native-chat-tab-hand-off').then((module) =>
+    module.runNativeChatTabHandOff(args)
+  )
+}
+
 export function SortableTabContextMenu({
   tab,
   unifiedTabId,
@@ -196,6 +207,13 @@ export function SortableTabContextMenu({
           nativeChat={nativeChat}
           leadingSeparator={!showTerminalViewSwitch}
           onComplete={onSessionSwitchComplete}
+        />
+      ) : null}
+      {nativeChat ? (
+        <AgentSessionContinuationMenuItem
+          onSelect={() => {
+            void runTabHandOff({ tab, nativeChat })
+          }}
         />
       ) : null}
       <ContextMenuSeparator />

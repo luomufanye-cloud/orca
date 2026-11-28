@@ -23211,6 +23211,9 @@
         "chatRename": {
           "empty": "A chat name can't be empty",
           "failed": "Couldn't rename this chat"
+        },
+        "nativeChatTabHandOff": {
+          "noSavedConversation": "This chat has no saved conversation to hand off."
         }
       }
     },

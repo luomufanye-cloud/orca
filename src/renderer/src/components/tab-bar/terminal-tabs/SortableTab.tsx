@@ -43,6 +43,7 @@ import { BOT_HOME_TAB_LABEL_CLASSES, BotHomeTabAccent } from '../../bots/home-ch
 import {
   LazyNativeChatNamingErrorBlock,
   LazyNativeChatNamingFailedDialog,
+  LazyNativeChatTabHandOffDialogHost,
   LazySortableTabContextMenu
 } from './sortable-tab-lazy-surfaces'
 
@@ -413,6 +414,9 @@ export default function SortableTab({
           <LazyNativeChatNamingFailedDialog naming={naming} chatName={displayTitle} />
         </React.Suspense>
       ) : null}
+      <React.Suspense fallback={null}>
+        <LazyNativeChatTabHandOffDialogHost tabId={tab.id} />
+      </React.Suspense>
     </ContextMenu>
   )
 }
