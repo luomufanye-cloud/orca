@@ -208,7 +208,7 @@ export default function TerminalPaneHeaderOverlay({
               {showAlwaysOnHeaders && !(isActivePane && canShowTerminal) && chips}
             </div>
             <div className="pane-title-actions flex shrink-0 items-center">
-              {canContinueAgentSessionInNewSession && isActivePane ? (
+              {canContinueAgentSessionInNewSession ? (
                 <Tooltip>
                   <TooltipTrigger asChild>
                     <Button

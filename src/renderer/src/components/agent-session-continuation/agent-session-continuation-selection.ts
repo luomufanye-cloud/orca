@@ -22,7 +22,12 @@ export function chooseInitialContinuationAgent(args: {
   automaticAgents: readonly TuiAgent[]
   sourceAgent: TuiAgent | null
   defaultAgent: unknown
+  /** The picker's most recent explicit hand-off choice; repeated hand-offs usually repeat the target. */
+  lastTarget?: TuiAgent | null
 }): TuiAgent | null {
+  if (args.lastTarget && args.availableAgents.includes(args.lastTarget)) {
+    return args.lastTarget
+  }
   if (args.sourceAgent && args.availableAgents.includes(args.sourceAgent)) {
     return args.sourceAgent
   }

@@ -31,6 +31,7 @@ import {
 } from '@/components/ui/select'
 import { useTranslate } from '@/i18n/use-translate'
 import { getAgentCatalog, getAgentLabel } from '@/lib/agent-catalog/agent-catalog'
+import { readLastContinuationTarget, writeLastContinuationTarget } from './last-continuation-target'
 import {
   buildAgentSessionContinuationPrompt,
   hasFullAgentSessionContext,
@@ -175,7 +176,8 @@ export function AgentSessionContinuationDialog({
       availableAgents: pickable,
       automaticAgents: pickable.filter((agent) => detectedIds?.includes(agent)),
       sourceAgent: request?.avoidSourceAgent ? null : (request?.source.sourceAgent ?? null),
-      defaultAgent: settings?.defaultTuiAgent
+      defaultAgent: settings?.defaultTuiAgent,
+      lastTarget: readLastContinuationTarget()
     })
   const selection = observation.selectionFor(selectedAgent, currentPick?.surface)
 
@@ -231,6 +233,7 @@ export function AgentSessionContinuationDialog({
     setStartingFor((current) => (current === start ? null : current))
     // A late finish is reported by the launch's own owners, never by a dialog it no longer holds.
     if (launched && !signal?.aborted) {
+      writeLastContinuationTarget(selectedAgent)
       onOpenChange(false)
       onStarted?.()
     }

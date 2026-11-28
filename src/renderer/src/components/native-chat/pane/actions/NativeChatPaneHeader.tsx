@@ -80,7 +80,7 @@ export function NativeChatPaneHeader({
     >
       {homeBot ? <BotHomeBanner bot={homeBot} /> : null}
       <div className="pane-title-actions ml-auto flex shrink-0 items-center gap-0">
-        {handOff && focused ? (
+        {handOff ? (
           <Tooltip>
             <TooltipTrigger asChild>
               <Button
