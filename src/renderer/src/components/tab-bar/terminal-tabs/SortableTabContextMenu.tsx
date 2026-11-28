@@ -211,6 +211,7 @@ export function SortableTabContextMenu({
       ) : null}
       {nativeChat ? (
         <AgentSessionContinuationMenuItem
+          menuKind="context"
           onSelect={() => {
             void runTabHandOff({ tab, nativeChat })
           }}
